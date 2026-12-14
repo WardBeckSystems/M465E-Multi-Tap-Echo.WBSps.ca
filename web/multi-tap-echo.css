@@ -1,0 +1,4 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/* M465E: the key that takes the BPM module's tempo, a small black key in the theme's ink (M465E.ts) */
+.me-take { width: 100%; aspect-ratio: 1; border-radius: 2px; border: 1px solid var(--wbs-ink, #e8ecf2); background: var(--wbs-key-black, #111); color: var(--wbs-ink, #e8ecf2); font: 700 9px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; padding: 0; }
+.me-take:focus-visible { outline: 1px solid var(--wbs-ink, #e8ecf2); outline-offset: 1px; }

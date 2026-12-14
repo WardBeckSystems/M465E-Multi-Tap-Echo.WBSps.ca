@@ -1,0 +1,9 @@
+{
+  "views": [
+    {"view": "reverb", "minModules": 30, "models": ["M465E"]}
+  ],
+  "rust": {"crates": ["wbs-multi-tap-echo"]},
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}
