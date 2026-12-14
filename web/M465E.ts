@@ -73,6 +73,6 @@ export function m465e(id: string, rackBreak = false): InsertFace {
       // The tempo of the BPM module (Tap apps/bpm, LOGGING ▸ BPM), taken once per push.
       take: `<button type="button" class="me-take" data-ir-mod="${id}" data-ir-key="bpm" data-ir-kind="bpm" data-ir-min="40" data-ir-max="240" title="BPM: take the tempo of the BPM module" aria-label="Take the tempo of the BPM module">♩</button>`,
     }),
-    screens: (m) => (m && typeof m.tap1_play_ms === 'number' ? { times: times((k) => +(m[`tap${k}_play_ms`] as number)) } : {}),
+    screens: (m): Record<string, string> => (m && typeof m.tap1_play_ms === 'number' ? { times: times((k) => +(m[`tap${k}_play_ms`] as number)) } : {}),
   };
 }
