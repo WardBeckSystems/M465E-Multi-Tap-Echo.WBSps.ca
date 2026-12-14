@@ -27,27 +27,32 @@ const tap = (k: number): PanelItem[] => {
   const x = COLS[k - 1];
   return [
     { kind: 'text', at: [x, 166], s: `TAP ${k}`, size: 2.4 },
-    { kind: 'knob', key: `tap${k}_ms`, label: `TAP ${k} TIME`, at: [x, 150], d: 12, min: 1, max: 2000, log: true, step: 1, unit: 'ms', ticks: 5, scale: [[1, '1'], [50, '50'], [2000, '2k']] },
-    { kind: 'knob', key: `tap${k}_db`, label: `TAP ${k} LEVEL`, at: [x, 128], d: 10, min: -60, max: 0, step: 0.5, unit: 'dB', ticks: 5, scale: [[-60, '-60'], [0, '0']] },
+    { kind: 'knob', key: `tap${k}_ms`, cap: 'yellow', label: `TAP ${k} TIME`, at: [x, 150], d: 12, min: 1, max: 2000, log: true, step: 1, unit: 'ms', ticks: 5, scale: [[1, '1'], [50, '50'], [2000, '2k']] },
+    { kind: 'knob', key: `tap${k}_db`, cap: 'white', label: `TAP ${k} LEVEL`, at: [x, 128], d: 10, min: -60, max: 0, step: 0.5, unit: 'dB', ticks: 5, scale: [[-60, '-60'], [0, '0']] },
     { kind: 'knob', key: `tap${k}_pan`, label: `TAP ${k} PAN`, at: [x, 108], d: 9, min: -1, max: 1, step: 0.05, unit: '', ticks: 3, scale: [[-1, 'L'], [1, 'R']] },
     { kind: 'push', key: `tap${k}_on`, label: `TAP ${k} (lit: on)`, at: [x, 93], d: 7, colour: 'white' },
   ];
 };
 
+/**
+ * The knob caps, one colour per kind of parameter, the same on every new DSP face (user, 2026-12-13: "give the
+ * parameters coloured knob caps"): time yellow, level / mix / threshold white, feedback red, rate / depth green,
+ * frequency amber; ratio, range and pan stay black (shape, like Q on the equalisers).
+ */
 /** The M465E panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
   w: W, top: 196, bottom: 20,
   items: [
     { kind: 'html', key: 'times', at: [C, 182], w: 104 },
     ...tap(1), ...tap(2), ...tap(3), ...tap(4),
-    { kind: 'knob', key: 'feedback_pct', label: 'FEEDBACK', at: [16, 70], d: 14, min: 0, max: 95, step: 1, unit: '%', ticks: 5, scale: [[0, '0'], [50, '50'], [95, '95']] },
+    { kind: 'knob', key: 'feedback_pct', cap: 'red', label: 'FEEDBACK', at: [16, 70], d: 14, min: 0, max: 95, step: 1, unit: '%', ticks: 5, scale: [[0, '0'], [50, '50'], [95, '95']] },
     { kind: 'text', at: [16, 56], s: 'FEEDBACK', size: 2 },
-    { kind: 'knob', key: 'damp_hz', label: 'DAMP', at: [41, 70], d: 12, min: 500, max: 20000, log: true, step: 10, unit: 'Hz', ticks: 5, scale: [[500, '.5k'], [3000, '3k'], [20000, 'OFF']] },
+    { kind: 'knob', key: 'damp_hz', cap: 'amber', label: 'DAMP', at: [41, 70], d: 12, min: 500, max: 20000, log: true, step: 10, unit: 'Hz', ticks: 5, scale: [[500, '.5k'], [3000, '3k'], [20000, 'OFF']] },
     { kind: 'text', at: [41, 56], s: 'DAMP', size: 2 },
-    { kind: 'knob', key: 'mix_pct', label: 'MIX', at: [64, 70], d: 12, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
+    { kind: 'knob', key: 'mix_pct', cap: 'white', label: 'MIX', at: [64, 70], d: 12, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
     { kind: 'text', at: [64, 56], s: 'MIX', size: 2 },
     { kind: 'html', key: 'bpm', at: [94, 82], w: 26 },
-    { kind: 'knob', key: 'bpm', label: 'BPM', at: [87, 66], d: 9, min: 40, max: 240, step: 1, unit: 'BPM', ticks: 3, scale: [[40, '40'], [240, '240']] },
+    { kind: 'knob', key: 'bpm', cap: 'yellow', label: 'BPM', at: [87, 66], d: 9, min: 40, max: 240, step: 1, unit: 'BPM', ticks: 3, scale: [[40, '40'], [240, '240']] },
     { kind: 'html', key: 'take', at: [101, 66], w: 12 },
     { kind: 'push', key: 'sync', label: 'SYNC (lit: the taps on sixteenths at BPM)', at: [94, 50], d: 7, colour: 'white' },
     { kind: 'text', at: [94, 44], s: 'SYNC', size: 2 },
