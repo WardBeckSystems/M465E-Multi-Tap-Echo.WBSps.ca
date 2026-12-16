@@ -3,7 +3,7 @@
 Four echoes of the input for the Ward-Beck XTM and the Ward-Beck Audio Tap, each at its own time, level and place, the last fed back through a damping filter so the echoes repeat and darken. For a promo, a music show's vocal, a stinger; tempo from the BPM module.
 
 The M465 Reverb Module family, E for echo. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.3
-([XTM.WBSps.ca#140](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/140)); it stands in the XTM's REVERB rack 3 (EFFECTS ▸ REVERB), two units wide.
+([XTM.WBSps.ca#140](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/140)); it stands in the XTM's REVERB bucket 3 (EFFECTS ▸ REVERB), two units wide.
 
 ## Controls
 
@@ -29,7 +29,7 @@ Meters: `tap1_play_ms` … `tap4_play_ms` (the times played, SYNC snapped), `pea
 ## Layout
 
 - `rust/`: the DSP, crate `wbs-multi-tap-echo` (its own workspace). Ward-Beck-Plugin-Core's inserts take it by git URL as the
-  insert `M465E`; the Audio Tap runs it in its racks (`/api/racks`, ids `M465E`, `M465E.2` …, output
+  insert `M465E`; the Audio Tap runs it in its buckets (`/api/racks`, ids `M465E`, `M465E.2` …, output
   `<source>.Echoed`).
 - `web/M465E.ts`: the face, for the XTM.
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
