@@ -76,7 +76,7 @@ Meters: `tap1_play_ms` … `tap4_play_ms` (the times played, SYNC snapped), `pea
 | M465E | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M465E | out | `wbs-rack-m465e`, named `<source>.Echoed` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m465e/tap1_ms` is `GetRacksM465eTap1Ms` and `SetRacksM465eTap1Ms`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m465e/tap1_ms` is `GetRacksM465eTap1Ms` and `SetRacksM465eTap1Ms`; by OSC, the address `/racks/m465e/tap1_ms`.
 <!-- /made:io -->
 
 ## API
