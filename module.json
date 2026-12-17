@@ -1,0 +1,24 @@
+{
+  "modules": [
+    {
+      "model": "M465E",
+      "name": "Multi-tap Echo",
+      "does": "FOUR ECHOES WITH FEEDBACK AND TEMPO",
+      "view": "reverb",
+      "archive": null,
+      "from": "M465",
+      "core": { "repo": "WardBeckSystems/Multi-Tap-Echo.WBSps.ca", "path": "rust/src", "crate": "wbs-multi-tap-echo" },
+      "engine": { "plugin": "racks", "device": "M465E.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "TURN the top TAP knob for its time.",
+        "TURN the next TAP knob for its level.",
+        "TURN FEEDBACK for more repeats.",
+        "TURN MIX to WET for more echo.",
+        "LISTEN: the echoes follow the sound."
+      ]
+    }
+  ]
+}

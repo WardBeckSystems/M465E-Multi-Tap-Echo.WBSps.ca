@@ -5,7 +5,7 @@
 //! The M465 Reverb Module family, E for echo (DSP Modules Audit 2026-12-13, 2026|59, item 3.3, XTM.WBSps.ca#140; user,
 //! 2026-12-13: "use WBS catalogue model numbers", "each deserves its own repo"). This repo's DSP, wrapped as an insert
 //! by Ward-Beck-Plugin-Core (`inserts/src/repo_modules.rs`) and run by the Audio Tap's racks; the face stands in the
-//! XTM's REVERB rack 2 (EFFECTS ▸ REVERB).
+//! XTM's REVERB bucket 3 (EFFECTS ▸ REVERB).
 //!
 //! The signal:
 //!
@@ -24,13 +24,20 @@
 
 use serde_json::{json, Map, Value};
 
-/// The ranges of the controls. Why: `set` checks each against them, and the face draws them.
+// The ranges of the controls (lowest, highest). Why: `set` checks each against them, and the face draws them.
+/// The range of the time of a tap, ms.
 pub const TIME_MS: (f32, f32) = (1.0, 2000.0);
+/// The range of the level of a tap, dB.
 pub const LEVEL_DB: (f32, f32) = (-60.0, 0.0);
+/// The range of the place of a tap: −1 left, +1 right.
 pub const PAN: (f32, f32) = (-1.0, 1.0);
+/// The range of FEEDBACK, %.
 pub const FEEDBACK_PCT: (f32, f32) = (0.0, 95.0);
+/// The range of DAMP, Hz: the low pass in the feedback; the top is no filter.
 pub const DAMP_HZ: (f32, f32) = (500.0, 20000.0);
+/// The range of MIX, %: 0 dry, 100 wet.
 pub const MIX_PCT: (f32, f32) = (0.0, 100.0);
+/// The range of BPM, beats a minute.
 pub const BPM: (f32, f32) = (40.0, 240.0);
 /// The taps. Why: four, as the audit's ECH-4.
 pub const TAPS: usize = 4;
@@ -54,9 +61,13 @@ fn num(k: &str, v: &Value, (lo, hi): (f32, f32)) -> Result<f32, String> {
 /// One tap's controls.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Tap {
+    /// plays
     pub on: bool,
+    /// the time, ms
     pub ms: f32,
+    /// the level, dB
     pub db: f32,
+    /// the place on a stereo flow: −1 left … +1 right
     pub pan: f32,
 }
 
@@ -85,7 +96,7 @@ impl Default for M465E {
 }
 
 impl M465E {
-    /// In; taps at 125 / 250 / 375 / 500 ms (dotted sixteenths at 120 BPM) at −3 / −6 / −9 / −12 dB, panned left,
+    /// In; taps at 125 / 250 / 375 / 500 ms (sixteenths at 120 BPM) at −3 / −6 / −9 / −12 dB, panned left,
     /// right, left, right; FEEDBACK 30 %, DAMP 6 kHz, MIX 35 %, SYNC out at 120 BPM. Why: a usable echo at once.
     pub fn new() -> M465E {
         let t = |ms: f32, db: f32, pan: f32| Tap { on: true, ms, db, pan };
