@@ -7,7 +7,7 @@
       "view": "reverb",
       "archive": null,
       "from": "M465",
-      "core": { "repo": "WardBeckSystems/Multi-Tap-Echo.WBSps.ca", "path": "rust/src", "crate": "wbs-multi-tap-echo" },
+      "core": { "repo": "WardBeckSystems/M465E-Multi-Tap-Echo.WBSps.ca", "path": "rust/src", "crate": "wbs-multi-tap-echo" },
       "engine": { "plugin": "racks", "device": "M465E.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [

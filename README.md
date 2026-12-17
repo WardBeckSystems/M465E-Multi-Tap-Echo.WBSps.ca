@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M465E Multi-tap Echo** | FOUR ECHOES WITH FEEDBACK AND TEMPO | [#reverb-3](https://xtm.wbsps.ca/#reverb-3) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-multi-tap-echo](https://github.com/WardBeckSystems/Multi-Tap-Echo.WBSps.ca/tree/main/rust/src) |
+| **M465E Multi-tap Echo** | FOUR ECHOES WITH FEEDBACK AND TEMPO | [#reverb-3](https://xtm.wbsps.ca/#reverb-3) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-multi-tap-echo](https://github.com/WardBeckSystems/M465E-Multi-Tap-Echo.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 Four echoes of the input for the Ward-Beck XTM and the Ward-Beck Audio Tap, each at its own time, level and place, the last fed back through a damping filter so the echoes repeat and darken. For a promo, a music show's vocal, a stinger; tempo from the BPM module.
@@ -169,7 +169,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-multi-tap-echo`](https://github.com/WardBeckSystems/Multi-Tap-Echo.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-multi-tap-echo`](https://github.com/WardBeckSystems/M465E-Multi-Tap-Echo.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -210,7 +210,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-multi-tap-echo = { git = "https://github.com/WardBeckSystems/Multi-Tap-Echo.WBSps.ca" }
+wbs-multi-tap-echo = { git = "https://github.com/WardBeckSystems/M465E-Multi-Tap-Echo.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
