@@ -36,13 +36,13 @@ Hold the model number M465E for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#reverb-3](https://xtm.wbsps.ca/#reverb-3). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw to open RECEIVER.
-2. PICK the source at RECEIVER.
+1. PUSH the bottom screw. PICK the source.
+2. PUSH the screw again to close it.
 3. TURN TIME of TAP 1 for its delay.
 4. TURN LEVEL of TAP 1 for its loudness.
 5. TURN FEEDBACK for more repeats.
 6. TURN MIX to WET for more echo.
-7. LISTEN: the echoes follow the sound.
+7. LISTEN at an M470W: PICK the .Echoed flow.
 <!-- /made:use -->
 
 Each TAP column has, from the top: TIME, LEVEL, PAN (its place from L to R), and its on key.
