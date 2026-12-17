@@ -1,11 +1,49 @@
 # M465E Multi-tap Echo
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M465E Multi-tap Echo** | FOUR ECHOES WITH FEEDBACK AND TEMPO | [#reverb-3](https://xtm.wbsps.ca/#reverb-3) | new; from [M465](https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module) | [wbs-multi-tap-echo](https://github.com/WardBeckSystems/Multi-Tap-Echo.WBSps.ca/tree/main/rust/src) |
+<!-- /made:top -->
+
 Four echoes of the input for the Ward-Beck XTM and the Ward-Beck Audio Tap, each at its own time, level and place, the last fed back through a damping filter so the echoes repeat and darken. For a promo, a music show's vocal, a stinger; tempo from the BPM module.
 
 The M465 Reverb Module family, E for echo. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.3
 ([XTM.WBSps.ca#140](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/140)); it stands in the XTM's REVERB bucket 3 (EFFECTS ▸ REVERB), two units wide.
 
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M465E Multi-tap Echo" height="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: REVERB in the XTM" width="100%">
+<!-- /made:bucket -->
+
+## Its board
+
+<!-- made:board -->
+Hold the model number M465E for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
 ## How to use
+
+<!-- made:use -->
+Open the XTM at [#reverb-3](https://xtm.wbsps.ca/#reverb-3). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. TURN TIME of TAP 1 for its delay.
+4. TURN LEVEL of TAP 1 for its loudness.
+5. TURN FEEDBACK for more repeats.
+6. TURN MIX to WET for more echo.
+7. LISTEN: the echoes follow the sound.
+<!-- /made:use -->
 
 Each TAP column has, from the top: TIME, LEVEL, PAN (its place from L to R), and its on key.
 The red screen at the top shows the four times in milliseconds, or NO TAP.
@@ -30,17 +68,215 @@ The red screen at the top shows the four times in milliseconds, or NO TAP.
 
 Meters: `tap1_play_ms` … `tap4_play_ms` (the times played, SYNC snapped), `peak`, `lamp`.
 
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| M465E | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M465E | out | `wbs-rack-m465e`, named `<source>.Echoed` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m465e/tap1_ms` is `GetRacksM465eTap1Ms` and `SetRacksM465eTap1Ms`.
+<!-- /made:io -->
+
+## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. A second copy has the id `M465E.2`, and so on.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "M465E",
+  "module": "M465E",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": {
+    "insert": true,
+    "tap1_on": true,
+    "tap1_ms": 125,
+    "tap1_db": -3,
+    "tap1_pan": -0.6,
+    "tap2_on": true,
+    "tap2_ms": 250,
+    "tap2_db": -6,
+    "…": "18 more keys"
+  },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"M465E","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"M465E","settings":{"tap1_ms":125}}'
+curl -s localhost:8467/api/racks -d '{"id":"M465E","on":false}'   # out: straight through
+```
+<!-- /made:api -->
+
+## Parameters
+
+<!-- made:params -->
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m465e/on` | M465E · IN | bool | true, false | – | – | get, set |
+| `racks/m465e/insert` | M465E · INSERT | bool | true, false | – | – | get, set |
+| `racks/m465e/tap1_on` | M465E · TAP 1 | bool | true, false | – | – | get, set |
+| `racks/m465e/tap1_ms` | M465E · TAP 1 TIME | number | 1 … 2000 | ms | 1 | get, set |
+| `racks/m465e/tap1_db` | M465E · TAP 1 LEVEL | number | −60 … 0 | dB | 0.5 | get, set |
+| `racks/m465e/tap1_pan` | M465E · TAP 1 PAN | number | −1 … 1 | – | 0.05 | get, set |
+| `racks/m465e/tap2_on` | M465E · TAP 2 | bool | true, false | – | – | get, set |
+| `racks/m465e/tap2_ms` | M465E · TAP 2 TIME | number | 1 … 2000 | ms | 1 | get, set |
+| `racks/m465e/tap2_db` | M465E · TAP 2 LEVEL | number | −60 … 0 | dB | 0.5 | get, set |
+| `racks/m465e/tap2_pan` | M465E · TAP 2 PAN | number | −1 … 1 | – | 0.05 | get, set |
+| `racks/m465e/tap3_on` | M465E · TAP 3 | bool | true, false | – | – | get, set |
+| `racks/m465e/tap3_ms` | M465E · TAP 3 TIME | number | 1 … 2000 | ms | 1 | get, set |
+| `racks/m465e/tap3_db` | M465E · TAP 3 LEVEL | number | −60 … 0 | dB | 0.5 | get, set |
+| `racks/m465e/tap3_pan` | M465E · TAP 3 PAN | number | −1 … 1 | – | 0.05 | get, set |
+| `racks/m465e/tap4_on` | M465E · TAP 4 | bool | true, false | – | – | get, set |
+| `racks/m465e/tap4_ms` | M465E · TAP 4 TIME | number | 1 … 2000 | ms | 1 | get, set |
+| `racks/m465e/tap4_db` | M465E · TAP 4 LEVEL | number | −60 … 0 | dB | 0.5 | get, set |
+| `racks/m465e/tap4_pan` | M465E · TAP 4 PAN | number | −1 … 1 | – | 0.05 | get, set |
+| `racks/m465e/feedback_pct` | M465E · FEEDBACK | number | 0 … 95 | % | 1 | get, set |
+| `racks/m465e/damp_hz` | M465E · DAMP | number | 500 … 20000 | Hz | 10 | get, set |
+| `racks/m465e/mix_pct` | M465E · MIX | number | 0 … 100 | % | 1 | get, set |
+| `racks/m465e/bpm` | M465E · BPM | number | 40 … 240 | – | 1 | get, set |
+| `racks/m465e/sync` | M465E · SYNC | bool | true, false | – | – | get, set |
+| `racks/m465e/pre_gain_db` | M465E · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m465e/pre_drive` | M465E · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m465e/out_drive` | M465E · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m465e/out_db` | M465E · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-multi-tap-echo`](https://github.com/WardBeckSystems/Multi-Tap-Echo.WBSps.ca/tree/main/rust/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `const TIME_MS: (f32, f32) = (1.0, 2000.0)` | The range of the time of a tap, ms. |
+| `const LEVEL_DB: (f32, f32) = (-60.0, 0.0)` | The range of the level of a tap, dB. |
+| `const PAN: (f32, f32) = (-1.0, 1.0)` | The range of the place of a tap: −1 left, +1 right. |
+| `const FEEDBACK_PCT: (f32, f32) = (0.0, 95.0)` | The range of FEEDBACK, %. |
+| `const DAMP_HZ: (f32, f32) = (500.0, 20000.0)` | The range of DAMP, Hz: the low pass in the feedback; the top is no filter. |
+| `const MIX_PCT: (f32, f32) = (0.0, 100.0)` | The range of MIX, %: 0 dry, 100 wet. |
+| `const BPM: (f32, f32) = (40.0, 240.0)` | The range of BPM, beats a minute. |
+| `const TAPS: usize = 4` | The taps. |
+| `struct Tap` | One tap's controls. |
+| `struct M465E` | The M465E: its controls, the lines and the meters. |
+| `fn new() -> M465E` (`M465E`) | In; taps at 125 / 250 / 375 / 500 ms (sixteenths at 120 BPM) at −3 / −6 / −9 / −12 dB, panned left, right, left, right; FEEDBACK 30 %, DAMP 6 kHz, MIX 35 % … |
+| `fn tap_ms(&self, k: usize) -> f32` (`M465E`) | The time a tap plays at, ms: TIME, or with SYNC its nearest sixteenth at BPM (at least one, at most 2 s). |
+| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M465E`) | Echoes `chans` (planar, in place). |
+| `fn settings(&self) -> Value` (`M465E`) | The settings, as the insert grammar has them: tap1_on, tap1_ms, tap1_db, tap1_pan … tap4_*, feedback_pct, damp_hz, mix_pct, sync, bpm. |
+| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M465E`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
+| `fn meters(&self) -> Value` (`M465E`) | The meters: the times the taps play at (`tap1_play_ms` …, SYNC snapped), `peak` (the output), `lamp` (IN). |
+
+Insert id: `M465E`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `tap1_play_ms`, `tap2_play_ms`, `tap3_play_ms`, `tap4_play_ms`, `peak`, `lamp`.
+
+### Face
+
+| Export | File | What it is |
+|---|---|---|
+| `m465e(id, rackBreak)` | [web/M465E.ts](web/M465E.ts) | Makes an M465E face with id `id`. |
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `tap1_ms`, `tap1_db`, `tap1_pan`, `tap1_on`, `tap2_ms`, `tap2_db`, `tap2_pan`, `tap2_on`, `tap3_ms`, `tap3_db`, `tap3_pan`, `tap3_on`, `tap4_ms`, `tap4_db`, `tap4_pan`, `tap4_on`, `feedback_pct`, `damp_hz`, `mix_pct`, `bpm`, `sync`, `insert`.
+
+`data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-ir-cols`, `data-ir-key`, `data-ir-kind`, `data-ir-max`, `data-ir-min`, `data-ir-mod`, `data-ir-screen`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-multi-tap-echo = { git = "https://github.com/WardBeckSystems/Multi-Tap-Echo.WBSps.ca" }
+```
+
+The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
+
+```rust
+//! The M465E Multi-tap Echo in a program of your own: make it, set it, give it a block of audio.
+
+use serde_json::json;
+
+fn main() -> Result<(), String> {
+    let mut fx = wbs_multi_tap_echo::M465E::new();
+    // tap 1 at 300 ms on the left, more repeats
+    fx.set(json!({"tap1_ms": 300.0, "tap1_pan": -1.0, "feedback_pct": 50.0}).as_object().unwrap())?;
+    // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
+    let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
+    fx.process(48_000, &mut [&mut left, &mut right]);
+    println!("tap 1 plays at {} ms", fx.tap_ms(0));
+    println!("meters: {}", fx.meters());
+    Ok(())
+}
+```
+
+Build and test:
+
+```sh
+cargo test --manifest-path rust/Cargo.toml
+cargo run --manifest-path rust/Cargo.toml --example use_it
+
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
+## Reuse it
+
+<!-- made:reuse -->
+- **As a crate**: `wbs-multi-tap-echo` depends on no host. Add the Cargo line above to any Rust program.
+- **As an insert**: `M465E` is an id of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
+- **As a face**: the XTM mounts this repo as `Multi-Tap-Echo.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/reverb-view.ts`):
+
+  ```ts
+  import { m465e } from '../../Multi-Tap-Echo.WBSps.ca/web/M465E';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
+
+Use one `M465E` for each flow: it keeps the 2 s delay lines of that flow. `process` works in place, on blocks of any
+length and any number of channels. With two channels the echoes come from the mean of the two, so that PAN can place
+them; with any other count each channel has its own echoes and PAN does nothing. IN out clears the lines.
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs Multi-Tap-Echo.WBSps.ca
+```
+<!-- /made:test -->
+
 ## How it works
 
 1. One 2 s line per channel (stereo: one line of the mean, so the taps can be panned), written with the input plus FEEDBACK × the damped read of the longest tap.
 2. The taps read it at their times, with their levels and pans.
 3. Out: (1 − MIX) × the input + MIX × the taps.
-
-## Reuse it
-
-Use one `M465E` for each flow: it keeps the 2 s delay lines of that flow. `process` works in place, on blocks of any
-length and any number of channels. With two channels the echoes come from the mean of the two, so that PAN can place
-them; with any other count each channel has its own echoes and PAN does nothing. IN out clears the lines.
 
 ## Layout
 
