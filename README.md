@@ -7,8 +7,8 @@ The M465 Reverb Module family, E for echo. From the DSP Modules Audit of 2026-12
 
 ## How to use
 
-Each TAP column has, from the top: its time, its level, its place from L to R, and its on key.
-The red screen at the top shows the four times in milliseconds.
+Each TAP column has, from the top: TIME, LEVEL, PAN (its place from L to R), and its on key.
+The red screen at the top shows the four times in milliseconds, or NO TAP.
 
 - FEEDBACK repeats the longest tap that is on. DAMP makes each repeat darker; at OFF the repeats stay bright.
 - For echoes in time with music: turn the small knob under the tempo screen, or push ♩ to take the tempo of the BPM module. Then push SYNC.

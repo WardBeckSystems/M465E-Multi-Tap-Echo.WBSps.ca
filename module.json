@@ -13,8 +13,8 @@
       "guide": [
         "PUSH the bottom screw to open RECEIVER.",
         "PICK the source at RECEIVER.",
-        "TURN the top TAP knob for its time.",
-        "TURN the next TAP knob for its level.",
+        "TURN TIME of TAP 1 for its delay.",
+        "TURN LEVEL of TAP 1 for its loudness.",
         "TURN FEEDBACK for more repeats.",
         "TURN MIX to WET for more echo.",
         "LISTEN: the echoes follow the sound."
