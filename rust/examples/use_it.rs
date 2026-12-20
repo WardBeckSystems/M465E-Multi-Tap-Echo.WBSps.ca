@@ -4,13 +4,13 @@
 use serde_json::json;
 
 fn main() -> Result<(), String> {
-    let mut fx = wbs_multi_tap_echo::M465E::new();
-    // tap 1 at 300 ms on the left, more repeats
-    fx.set(json!({"tap1_ms": 300.0, "tap1_pan": -1.0, "feedback_pct": 50.0}).as_object().unwrap())?;
-    // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
+    let mut echo = wbs_multi_tap_echo::M465E::new();
+    // tap 1 at 300 milliseconds on the left, more repeats
+    echo.set(json!({"tap1_ms": 300.0, "tap1_pan": -1.0, "feedback_pct": 50.0}).as_object().unwrap())?;
+    // one block of 256 samples at 48 kilohertz, stereo: one slice for each channel, changed in place
     let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
-    fx.process(48_000, &mut [&mut left, &mut right]);
-    println!("tap 1 plays at {} ms", fx.tap_ms(0));
-    println!("meters: {}", fx.meters());
+    echo.process(48_000, &mut [&mut left, &mut right]);
+    println!("tap 1 plays at {} ms", echo.tap_milliseconds(0));
+    println!("meters: {}", echo.meters());
     Ok(())
 }
