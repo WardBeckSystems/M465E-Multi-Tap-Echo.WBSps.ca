@@ -46,3 +46,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m465e/tap4_ms` | number |
 | `racks/m465e/tap4_on` | bool |
 | `racks/m465e/tap4_pan` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
