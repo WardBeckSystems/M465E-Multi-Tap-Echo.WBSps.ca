@@ -31,3 +31,5 @@ Start the Audio Tap and open the XTM.
 3. FEEDBACK up: the repeats go on; DAMP down: each darker.
 4. LOGGING ▸ BPM on a music flow, then the ♩ key: BPM takes its tempo; SYNC: the times snap to sixteenths.
 5. IN off: straight through.
+
+Last test by hand: not recorded.

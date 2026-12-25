@@ -173,21 +173,21 @@ Crate [`wbs-multi-tap-echo`](https://github.com/WardBeckSystems/M465E-Multi-Tap-
 
 | Public item | What it does |
 |---|---|
-| `const TIME_MS: (f32, f32) = (1.0, 2000.0)` | The range of the time of a tap, ms. |
-| `const LEVEL_DB: (f32, f32) = (-60.0, 0.0)` | The range of the level of a tap, dB. |
+| `const TIME_MILLISECONDS: (f32, f32) = (1.0, 2000.0)` | The range of the time of a tap, milliseconds. |
+| `const LEVEL_DECIBELS: (f32, f32) = (-60.0, 0.0)` | The range of the level of a tap, decibels. |
 | `const PAN: (f32, f32) = (-1.0, 1.0)` | The range of the place of a tap: −1 left, +1 right. |
-| `const FEEDBACK_PCT: (f32, f32) = (0.0, 95.0)` | The range of FEEDBACK, %. |
-| `const DAMP_HZ: (f32, f32) = (500.0, 20000.0)` | The range of DAMP, Hz: the low pass in the feedback; the top is no filter. |
-| `const MIX_PCT: (f32, f32) = (0.0, 100.0)` | The range of MIX, %: 0 dry, 100 wet. |
-| `const BPM: (f32, f32) = (40.0, 240.0)` | The range of BPM, beats a minute. |
+| `const FEEDBACK_PERCENT: (f32, f32) = (0.0, 95.0)` | The range of FEEDBACK, percent. |
+| `const DAMP_HERTZ: (f32, f32) = (500.0, 20000.0)` | The range of DAMP, hertz: the low pass in the feedback; the top is no filter. |
+| `const MIX_PERCENT: (f32, f32) = (0.0, 100.0)` | The range of MIX, percent: 0 dry, 100 wet. |
+| `const BEATS_PER_MINUTE: (f32, f32) = (40.0, 240.0)` | The range of the tempo, beats a minute. |
 | `const TAPS: usize = 4` | The taps. |
 | `struct Tap` | One tap's controls. |
 | `struct M465E` | The M465E: its controls, the lines and the meters. |
-| `fn new() -> M465E` (`M465E`) | In; taps at 125 / 250 / 375 / 500 ms (sixteenths at 120 BPM) at −3 / −6 / −9 / −12 dB, panned left, right, left, right; FEEDBACK 30 %, DAMP 6 kHz, MIX 35 % … |
-| `fn tap_ms(&self, k: usize) -> f32` (`M465E`) | The time a tap plays at, ms: TIME, or with SYNC its nearest sixteenth at BPM (at least one, at most 2 s). |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M465E`) | Echoes `chans` (planar, in place). |
-| `fn settings(&self) -> Value` (`M465E`) | The settings, as the insert grammar has them: tap1_on, tap1_ms, tap1_db, tap1_pan … tap4_*, feedback_pct, damp_hz, mix_pct, sync, bpm. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M465E`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
+| `fn new() -> M465E` (`M465E`) | In; taps at 125 / 250 / 375 / 500 milliseconds (sixteenths at 120 BPM) at −3 / −6 / −9 / −12 decibels, panned left, right, left, right; FEEDBACK 30 percent … |
+| `fn tap_milliseconds(&self, tap_index: usize) -> f32` (`M465E`) | The time a tap plays at, milliseconds: TIME, or with SYNC its nearest sixteenth at BPM (at least one, at most 2 seconds). |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M465E`) | Echoes `channels` (planar, in place). |
+| `fn settings(&self) -> Value` (`M465E`) | The settings, as the insert grammar has them (wire names): tap1_on, tap1_ms, tap1_db, tap1_pan … tap4_*, feedback_pct, damp_hz, mix_pct, sync, bpm. |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`M465E`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
 | `fn meters(&self) -> Value` (`M465E`) | The meters: the times the taps play at (`tap1_play_ms` …, SYNC snapped), `peak` (the output), `lamp` (IN). |
 
 Insert id: `M465E`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `tap1_play_ms`, `tap2_play_ms`, `tap3_play_ms`, `tap4_play_ms`, `peak`, `lamp`.
@@ -221,14 +221,14 @@ The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 use serde_json::json;
 
 fn main() -> Result<(), String> {
-    let mut fx = wbs_multi_tap_echo::M465E::new();
-    // tap 1 at 300 ms on the left, more repeats
-    fx.set(json!({"tap1_ms": 300.0, "tap1_pan": -1.0, "feedback_pct": 50.0}).as_object().unwrap())?;
-    // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
+    let mut echo = wbs_multi_tap_echo::M465E::new();
+    // tap 1 at 300 milliseconds on the left, more repeats
+    echo.set(json!({"tap1_ms": 300.0, "tap1_pan": -1.0, "feedback_pct": 50.0}).as_object().unwrap())?;
+    // one block of 256 samples at 48 kilohertz, stereo: one slice for each channel, changed in place
     let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
-    fx.process(48_000, &mut [&mut left, &mut right]);
-    println!("tap 1 plays at {} ms", fx.tap_ms(0));
-    println!("meters: {}", fx.meters());
+    echo.process(48_000, &mut [&mut left, &mut right]);
+    println!("tap 1 plays at {} ms", echo.tap_milliseconds(0));
+    println!("meters: {}", echo.meters());
     Ok(())
 }
 ```
@@ -287,6 +287,22 @@ node tools/module-test.mjs Multi-Tap-Echo.WBSps.ca
 - `web/M465E.ts`: the face, for the XTM.
 - [module.json](module.json): the card of the module: its number, its engine and its guide.
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
+
+## MIDI (Musical Instrument Digital Interface) 2.0
+
+See [midi/README.md](midi/README.md) and `midi/profile.json`. The profile is a draft and a generator writes it. This profile lists the parameters of all inserts (`racks`), not only `racks/m465e/…`.
+
+## Install and deploy
+
+The Audio Tap gets the DSP (Digital Signal Processing) through `wbs-inserts` of Ward-Beck-Plugin-Core, by the git URL of this repository.
+Thus, a change of the DSP goes into the Tap only when the Tap builds with the new version of this crate.
+
+1. Get the Tap from [Ward-Beck-Audio-Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). Its README gives the released installers.
+2. In the Tap, run `git submodule update --init Generators PTP Watermark modules`.
+3. Run `cargo build --release`.
+4. On Linux, run `linux/install.sh` to install your build as a user service.
+
+The face ships with the XTM. The owner of the site deploys it with `python3 deploy.py` in the XTM.
 
 ## Licence
 
