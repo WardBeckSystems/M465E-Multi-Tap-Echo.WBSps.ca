@@ -1,5 +1,65 @@
 # M465E Multi-tap Echo
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M465E Multi-tap Echo
+
+```mermaid
+flowchart LR
+    M465E__input(["RECEIVER"])
+    M465E__rack{{"RACK ON"}}
+    M465E__pre[/"PRE GAIN AND DRIVE"\]
+    M465E__in{{"IN"}}
+    M465E__sum(("LINE INPUT"))
+    M465E__write(("INPUT PLUS FEEDBACK"))
+    M465E__line["DELAY LINE"]
+    M465E__tempo[["TEMPO SYNC"]]
+    M465E__tap1["TAP 1"]
+    M465E__tap2["TAP 2"]
+    M465E__tap3["TAP 3"]
+    M465E__tap4["TAP 4"]
+    M465E__echoes(("TAP SUM"))
+    M465E__longest["LONGEST TAP READ"]
+    M465E__damping["DAMPING LOW PASS"]
+    M465E__feedback[/"FEEDBACK"\]
+    M465E__mix(("MIX"))
+    M465E__post[/"DRIVE OUT AND TRIM"\]
+    M465E__output(["ECHOED FLOW"])
+    M465E__input --> M465E__rack
+    M465E__rack --> M465E__pre
+    M465E__pre --> M465E__in
+    M465E__in --> M465E__sum
+    M465E__sum --> M465E__write
+    M465E__write --> M465E__line
+    M465E__line --> M465E__tap1
+    M465E__tap1 --> M465E__echoes
+    M465E__tempo -.-> M465E__tap1
+    M465E__line --> M465E__tap2
+    M465E__tap2 --> M465E__echoes
+    M465E__tempo -.-> M465E__tap2
+    M465E__line --> M465E__tap3
+    M465E__tap3 --> M465E__echoes
+    M465E__tempo -.-> M465E__tap3
+    M465E__line --> M465E__tap4
+    M465E__tap4 --> M465E__echoes
+    M465E__tempo -.-> M465E__tap4
+    M465E__line --> M465E__longest
+    M465E__longest --> M465E__damping
+    M465E__damping --> M465E__feedback
+    M465E__feedback --> M465E__write
+    M465E__echoes --> M465E__mix
+    M465E__mix --> M465E__post
+    M465E__post --> M465E__output
+    M465E__rack --> M465E__output
+    M465E__in --> M465E__post
+    M465E__in --> M465E__mix
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|

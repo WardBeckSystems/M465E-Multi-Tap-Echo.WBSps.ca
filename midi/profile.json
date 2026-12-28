@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -220,6 +221,303 @@
           "max": 1.0,
           "step": 0.05,
           "unit": ""
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M465E/input",
+          "label": "RECEIVER",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M465E/rack",
+          "label": "RACK ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m465e/on"
+          ]
+        },
+        {
+          "name": "M465E/pre",
+          "label": "PRE GAIN AND DRIVE",
+          "role": "gain",
+          "parameters": [
+            "racks/m465e/pre_gain_db",
+            "racks/m465e/pre_drive"
+          ]
+        },
+        {
+          "name": "M465E/in",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m465e/insert"
+          ]
+        },
+        {
+          "name": "M465E/sum",
+          "label": "LINE INPUT",
+          "role": "mixer",
+          "parameters": []
+        },
+        {
+          "name": "M465E/write",
+          "label": "INPUT PLUS FEEDBACK",
+          "role": "mixer",
+          "parameters": []
+        },
+        {
+          "name": "M465E/line",
+          "label": "DELAY LINE",
+          "role": "delay",
+          "parameters": []
+        },
+        {
+          "name": "M465E/tempo",
+          "label": "TEMPO SYNC",
+          "role": "control",
+          "parameters": [
+            "racks/m465e/sync",
+            "racks/m465e/bpm"
+          ]
+        },
+        {
+          "name": "M465E/tap1",
+          "label": "TAP 1",
+          "role": "delay",
+          "parameters": [
+            "racks/m465e/tap1_on",
+            "racks/m465e/tap1_ms",
+            "racks/m465e/tap1_db",
+            "racks/m465e/tap1_pan"
+          ]
+        },
+        {
+          "name": "M465E/tap2",
+          "label": "TAP 2",
+          "role": "delay",
+          "parameters": [
+            "racks/m465e/tap2_on",
+            "racks/m465e/tap2_ms",
+            "racks/m465e/tap2_db",
+            "racks/m465e/tap2_pan"
+          ]
+        },
+        {
+          "name": "M465E/tap3",
+          "label": "TAP 3",
+          "role": "delay",
+          "parameters": [
+            "racks/m465e/tap3_on",
+            "racks/m465e/tap3_ms",
+            "racks/m465e/tap3_db",
+            "racks/m465e/tap3_pan"
+          ]
+        },
+        {
+          "name": "M465E/tap4",
+          "label": "TAP 4",
+          "role": "delay",
+          "parameters": [
+            "racks/m465e/tap4_on",
+            "racks/m465e/tap4_ms",
+            "racks/m465e/tap4_db",
+            "racks/m465e/tap4_pan"
+          ]
+        },
+        {
+          "name": "M465E/echoes",
+          "label": "TAP SUM",
+          "role": "mixer",
+          "parameters": []
+        },
+        {
+          "name": "M465E/longest",
+          "label": "LONGEST TAP READ",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "M465E/damping",
+          "label": "DAMPING LOW PASS",
+          "role": "filter",
+          "parameters": [
+            "racks/m465e/damp_hz"
+          ]
+        },
+        {
+          "name": "M465E/feedback",
+          "label": "FEEDBACK",
+          "role": "gain",
+          "parameters": [
+            "racks/m465e/feedback_pct"
+          ]
+        },
+        {
+          "name": "M465E/mix",
+          "label": "MIX",
+          "role": "mixer",
+          "parameters": [
+            "racks/m465e/mix_pct"
+          ]
+        },
+        {
+          "name": "M465E/post",
+          "label": "DRIVE OUT AND TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m465e/out_drive",
+            "racks/m465e/out_db"
+          ]
+        },
+        {
+          "name": "M465E/output",
+          "label": "ECHOED FLOW",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M465E/input",
+          "destination": "M465E/rack",
+          "control": false
+        },
+        {
+          "source": "M465E/rack",
+          "destination": "M465E/pre",
+          "control": false
+        },
+        {
+          "source": "M465E/pre",
+          "destination": "M465E/in",
+          "control": false
+        },
+        {
+          "source": "M465E/in",
+          "destination": "M465E/sum",
+          "control": false
+        },
+        {
+          "source": "M465E/sum",
+          "destination": "M465E/write",
+          "control": false
+        },
+        {
+          "source": "M465E/write",
+          "destination": "M465E/line",
+          "control": false
+        },
+        {
+          "source": "M465E/line",
+          "destination": "M465E/tap1",
+          "control": false
+        },
+        {
+          "source": "M465E/tap1",
+          "destination": "M465E/echoes",
+          "control": false
+        },
+        {
+          "source": "M465E/tempo",
+          "destination": "M465E/tap1",
+          "control": true
+        },
+        {
+          "source": "M465E/line",
+          "destination": "M465E/tap2",
+          "control": false
+        },
+        {
+          "source": "M465E/tap2",
+          "destination": "M465E/echoes",
+          "control": false
+        },
+        {
+          "source": "M465E/tempo",
+          "destination": "M465E/tap2",
+          "control": true
+        },
+        {
+          "source": "M465E/line",
+          "destination": "M465E/tap3",
+          "control": false
+        },
+        {
+          "source": "M465E/tap3",
+          "destination": "M465E/echoes",
+          "control": false
+        },
+        {
+          "source": "M465E/tempo",
+          "destination": "M465E/tap3",
+          "control": true
+        },
+        {
+          "source": "M465E/line",
+          "destination": "M465E/tap4",
+          "control": false
+        },
+        {
+          "source": "M465E/tap4",
+          "destination": "M465E/echoes",
+          "control": false
+        },
+        {
+          "source": "M465E/tempo",
+          "destination": "M465E/tap4",
+          "control": true
+        },
+        {
+          "source": "M465E/line",
+          "destination": "M465E/longest",
+          "control": false
+        },
+        {
+          "source": "M465E/longest",
+          "destination": "M465E/damping",
+          "control": false
+        },
+        {
+          "source": "M465E/damping",
+          "destination": "M465E/feedback",
+          "control": false
+        },
+        {
+          "source": "M465E/feedback",
+          "destination": "M465E/write",
+          "control": false
+        },
+        {
+          "source": "M465E/echoes",
+          "destination": "M465E/mix",
+          "control": false
+        },
+        {
+          "source": "M465E/mix",
+          "destination": "M465E/post",
+          "control": false
+        },
+        {
+          "source": "M465E/post",
+          "destination": "M465E/output",
+          "control": false
+        },
+        {
+          "source": "M465E/rack",
+          "destination": "M465E/output",
+          "control": false
+        },
+        {
+          "source": "M465E/in",
+          "destination": "M465E/post",
+          "control": false
+        },
+        {
+          "source": "M465E/in",
+          "destination": "M465E/mix",
+          "control": false
         }
       ]
     }

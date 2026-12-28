@@ -1,0 +1,298 @@
+{
+ "format": 1,
+ "devices": [
+  {
+   "device": "M465E",
+   "title": "Multi-tap Echo",
+   "plugin": "racks",
+   "source": [
+    "rust/src/lib.rs"
+   ],
+   "blocks": [
+    {
+     "id": "input",
+     "label": "RECEIVER",
+     "role": "input",
+     "does": "The source flow, 1 to 64 channels, read by the Tap racks worker (apps/racks)"
+    },
+    {
+     "id": "rack",
+     "label": "RACK ON",
+     "role": "switch",
+     "does": "Audio pass-through (host: Audio Tap racks)",
+     "parameters": [
+      "racks/m465e/on"
+     ]
+    },
+    {
+     "id": "pre",
+     "label": "PRE GAIN AND DRIVE",
+     "role": "gain",
+     "does": "Host preamp: gain -20 to +40 dB, then soft clip tanh(k x)/tanh(k), k = drive/10 (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m465e/pre_gain_db",
+      "racks/m465e/pre_drive"
+     ]
+    },
+    {
+     "id": "in",
+     "label": "IN",
+     "role": "switch",
+     "does": "IN out: straight through; the line is cleared when it comes back",
+     "parameters": [
+      "racks/m465e/insert"
+     ]
+    },
+    {
+     "id": "sum",
+     "label": "LINE INPUT",
+     "role": "mixer",
+     "does": "Stereo: mean of the two channels; otherwise each channel on its own"
+    },
+    {
+     "id": "write",
+     "label": "INPUT PLUS FEEDBACK",
+     "role": "mixer",
+     "does": "Sum written into the line"
+    },
+    {
+     "id": "line",
+     "label": "DELAY LINE",
+     "role": "delay",
+     "does": "2 s ring, one for stereo, else one per channel"
+    },
+    {
+     "id": "tempo",
+     "label": "TEMPO SYNC",
+     "role": "control",
+     "does": "SYNC snaps each TIME to the nearest sixteenth at 40 to 240 BPM, at most 2 s",
+     "parameters": [
+      "racks/m465e/sync",
+      "racks/m465e/bpm"
+     ]
+    },
+    {
+     "id": "tap1",
+     "label": "TAP 1",
+     "role": "delay",
+     "does": "Read at 1 to 2000 ms, level -60 to 0 dB or off, equal power pan on stereo",
+     "parameters": [
+      "racks/m465e/tap1_on",
+      "racks/m465e/tap1_ms",
+      "racks/m465e/tap1_db",
+      "racks/m465e/tap1_pan"
+     ]
+    },
+    {
+     "id": "tap2",
+     "label": "TAP 2",
+     "role": "delay",
+     "does": "Read at 1 to 2000 ms, level -60 to 0 dB or off, equal power pan on stereo",
+     "parameters": [
+      "racks/m465e/tap2_on",
+      "racks/m465e/tap2_ms",
+      "racks/m465e/tap2_db",
+      "racks/m465e/tap2_pan"
+     ]
+    },
+    {
+     "id": "tap3",
+     "label": "TAP 3",
+     "role": "delay",
+     "does": "Read at 1 to 2000 ms, level -60 to 0 dB or off, equal power pan on stereo",
+     "parameters": [
+      "racks/m465e/tap3_on",
+      "racks/m465e/tap3_ms",
+      "racks/m465e/tap3_db",
+      "racks/m465e/tap3_pan"
+     ]
+    },
+    {
+     "id": "tap4",
+     "label": "TAP 4",
+     "role": "delay",
+     "does": "Read at 1 to 2000 ms, level -60 to 0 dB or off, equal power pan on stereo",
+     "parameters": [
+      "racks/m465e/tap4_on",
+      "racks/m465e/tap4_ms",
+      "racks/m465e/tap4_db",
+      "racks/m465e/tap4_pan"
+     ]
+    },
+    {
+     "id": "echoes",
+     "label": "TAP SUM",
+     "role": "mixer",
+     "does": "The four taps added, left and right on stereo"
+    },
+    {
+     "id": "longest",
+     "label": "LONGEST TAP READ",
+     "role": "processor",
+     "does": "The line read at the longest tap that is on"
+    },
+    {
+     "id": "damping",
+     "label": "DAMPING LOW PASS",
+     "role": "filter",
+     "does": "One pole, 500 Hz to 20 kHz (20 kHz: no filter)",
+     "parameters": [
+      "racks/m465e/damp_hz"
+     ]
+    },
+    {
+     "id": "feedback",
+     "label": "FEEDBACK",
+     "role": "gain",
+     "does": "0 to 95 percent",
+     "parameters": [
+      "racks/m465e/feedback_pct"
+     ]
+    },
+    {
+     "id": "mix",
+     "label": "MIX",
+     "role": "mixer",
+     "does": "(1 - MIX) x input + MIX x taps, 0 to 100 percent",
+     "parameters": [
+      "racks/m465e/mix_pct"
+     ]
+    },
+    {
+     "id": "post",
+     "label": "DRIVE OUT AND TRIM",
+     "role": "gain",
+     "does": "Host output stage: soft clip (drive 0 to 100 percent), then -20 to +20 dB (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m465e/out_drive",
+      "racks/m465e/out_db"
+     ]
+    },
+    {
+     "id": "output",
+     "label": "ECHOED FLOW",
+     "role": "output",
+     "does": "The output flow of the module"
+    }
+   ],
+   "connections": [
+    [
+     "input",
+     "rack"
+    ],
+    [
+     "rack",
+     "pre"
+    ],
+    [
+     "pre",
+     "in"
+    ],
+    [
+     "in",
+     "sum"
+    ],
+    [
+     "sum",
+     "write"
+    ],
+    [
+     "write",
+     "line"
+    ],
+    [
+     "line",
+     "tap1"
+    ],
+    [
+     "tap1",
+     "echoes"
+    ],
+    [
+     "tempo",
+     "tap1",
+     "control"
+    ],
+    [
+     "line",
+     "tap2"
+    ],
+    [
+     "tap2",
+     "echoes"
+    ],
+    [
+     "tempo",
+     "tap2",
+     "control"
+    ],
+    [
+     "line",
+     "tap3"
+    ],
+    [
+     "tap3",
+     "echoes"
+    ],
+    [
+     "tempo",
+     "tap3",
+     "control"
+    ],
+    [
+     "line",
+     "tap4"
+    ],
+    [
+     "tap4",
+     "echoes"
+    ],
+    [
+     "tempo",
+     "tap4",
+     "control"
+    ],
+    [
+     "line",
+     "longest"
+    ],
+    [
+     "longest",
+     "damping"
+    ],
+    [
+     "damping",
+     "feedback"
+    ],
+    [
+     "feedback",
+     "write"
+    ],
+    [
+     "echoes",
+     "mix"
+    ],
+    [
+     "mix",
+     "post"
+    ],
+    [
+     "post",
+     "output"
+    ],
+    [
+     "rack",
+     "output"
+    ],
+    [
+     "in",
+     "post"
+    ],
+    [
+     "in",
+     "mix"
+    ]
+   ]
+  }
+ ]
+}
