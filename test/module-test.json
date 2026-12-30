@@ -1,6 +1,6 @@
 {
   "views": [
-    {"view": "reverb", "tab": 3, "minModules": 8, "models": ["M465E"]}
+    {"view": "reverb", "tab": "DELAYS", "minModules": 2, "models": ["M465E"]}
   ],
   "rust": {"crates": ["wbs-multi-tap-echo"]},
   "api": [
