@@ -1,0 +1,175 @@
+{
+  "modules": [
+    {
+      "model": "M465E",
+      "name": "Multi-tap Echo",
+      "purpose": "The M465E makes four echoes, each with its own time, level and place. Use it on a vocal, a promo or a stinger.",
+      "works": "The Audio Tap runs the M465E as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Echoed at the end; the source flow does not change. Each of the four taps reads the sound some time later. FEEDBACK sends the longest tap back to the start, so the echoes repeat. DAMP makes each repeat darker.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Echoed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Time screen",
+          "does": "Shows the times that the four taps play at now, in ms.",
+          "match": [
+            "[data-ir-screen=\"times\"]"
+          ]
+        },
+        {
+          "name": "TIME",
+          "does": "Sets the time of the tap, from 1 to 2000 ms. Each of the four taps has one. They start at 125, 250, 375 and 500 ms.",
+          "match": [
+            "[data-ir-key^=\"tap\"][data-ir-key$=\"_ms\"]"
+          ]
+        },
+        {
+          "name": "LEVEL",
+          "does": "Sets the level of the tap, from −60 to 0 dB. They start at −3, −6, −9 and −12 dB.",
+          "match": [
+            "[data-ir-key^=\"tap\"][data-ir-key$=\"_db\"]"
+          ]
+        },
+        {
+          "name": "PAN",
+          "does": "Sets the place of the tap between L and R. It works only on a flow of two channels.",
+          "match": [
+            "[data-ir-key^=\"tap\"][data-ir-key$=\"_pan\"]"
+          ]
+        },
+        {
+          "name": "Tap key",
+          "does": "The white key under each tap puts it on or off. All start on.",
+          "match": [
+            "[data-ir-key^=\"tap\"][data-ir-key$=\"_on\"]"
+          ]
+        },
+        {
+          "name": "FEEDBACK",
+          "does": "Sets how much of the longest tap goes back to the start, from 0 to 95 %. It starts at 30 %.",
+          "match": [
+            "feedback_pct"
+          ]
+        },
+        {
+          "name": "DAMP",
+          "does": "Removes high tones from each repeat above this frequency, from 500 Hz to 20 kHz. It starts at 6 kHz. The end of the scale is OFF.",
+          "match": [
+            "damp_hz"
+          ]
+        },
+        {
+          "name": "MIX",
+          "does": "Sets the balance between the source and the echoes, from DRY to WET. It starts at 35 %.",
+          "match": [
+            "mix_pct"
+          ]
+        },
+        {
+          "name": "BPM",
+          "does": "Sets the tempo for SYNC, from 40 to 240 beats a minute. It starts at 120. The screen above shows it.",
+          "match": [
+            "[data-ir-kind=\"knob\"][data-ir-key=\"bpm\"]"
+          ]
+        },
+        {
+          "name": "♩",
+          "does": "Takes the tempo of the BPM module once for each push.",
+          "match": [
+            ".me-take"
+          ]
+        },
+        {
+          "name": "SYNC",
+          "does": "The white key moves each tap to the nearest sixteenth note of the tempo. It starts out.",
+          "match": [
+            "sync"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "ECHO",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. The old echoes are gone when it goes in again.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "put one echo on a voice",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push ECHO until the IN lamp lights.",
+            "Push the keys of TAP 2, 3 and 4 out.",
+            "Turn TIME of TAP 1 to 300 ms.",
+            "Turn FEEDBACK to 0.",
+            "Turn MIX until the echo is loud enough."
+          ],
+          "result": "Each word comes back once, 300 ms later."
+        },
+        {
+          "title": "put the echoes in time with music",
+          "steps": [
+            "Turn BPM to the tempo of the music, or push ♩.",
+            "Push SYNC in.",
+            "Turn TIME of each tap near the note that you want.",
+            "Look at the time screen for the times that play."
+          ],
+          "result": "The echoes fall on the notes of the music."
+        },
+        {
+          "title": "let an echo fade away",
+          "steps": [
+            "Turn FEEDBACK up to 60 %.",
+            "Turn DAMP down to 3 kHz.",
+            "Stop the source and listen."
+          ],
+          "result": "The echoes repeat, get darker and fade out."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "You hear only the source.",
+          "cause": "MIX is at DRY, or all taps are off.",
+          "remedy": "Turn MIX toward WET, and push a tap key in."
+        },
+        {
+          "sign": "The echoes do not stop.",
+          "cause": "FEEDBACK is high.",
+          "remedy": "Turn FEEDBACK down. Push ECHO out and in to clear them at once."
+        },
+        {
+          "sign": "PAN does nothing.",
+          "cause": "The flow does not have two channels.",
+          "remedy": "Use a stereo flow."
+        },
+        {
+          "sign": "TIME moves, but the echo jumps in steps.",
+          "cause": "SYNC is in.",
+          "remedy": "Push SYNC out."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}

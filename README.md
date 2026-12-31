@@ -71,6 +71,80 @@ Four echoes of the input for the Ward-Beck XTM and the Ward-Beck Audio Tap, each
 The M465 Reverb Module family, E for echo. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.3
 ([XTM.WBSps.ca#140](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/140)); it stands in the XTM's REVERB bucket 3 (EFFECTS ▸ REVERB), two units wide.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M465E Multi-tap Echo
+
+#### What it is for
+
+The M465E makes four echoes, each with its own time, level and place. Use it on a vocal, a promo or a stinger.
+
+#### How it works
+
+The Audio Tap runs the M465E as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Echoed at the end; the source flow does not change. Each of the four taps reads the sound some time later. FEEDBACK sends the longest tap back to the start, so the echoes repeat. DAMP makes each repeat darker.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Echoed, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Time screen** | Shows the times that the four taps play at now, in ms. |
+| 3 | **TIME** | Sets the time of the tap, from 1 to 2000 ms. Each of the four taps has one. They start at 125, 250, 375 and 500 ms. |
+| 4 | **LEVEL** | Sets the level of the tap, from −60 to 0 dB. They start at −3, −6, −9 and −12 dB. |
+| 5 | **PAN** | Sets the place of the tap between L and R. It works only on a flow of two channels. |
+| 6 | **Tap key** | The white key under each tap puts it on or off. All start on. |
+| 7 | **FEEDBACK** | Sets how much of the longest tap goes back to the start, from 0 to 95 %. It starts at 30 %. |
+| 8 | **DAMP** | Removes high tones from each repeat above this frequency, from 500 Hz to 20 kHz. It starts at 6 kHz. The end of the scale is OFF. |
+| 9 | **MIX** | Sets the balance between the source and the echoes, from DRY to WET. It starts at 35 %. |
+| 10 | **BPM** | Sets the tempo for SYNC, from 40 to 240 beats a minute. It starts at 120. The screen above shows it. |
+| 11 | **♩** | Takes the tempo of the BPM module once for each push. |
+| 12 | **SYNC** | The white key moves each tap to the nearest sixteenth note of the tempo. It starts out. |
+| 13 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+| 14 | **IN lamp** | The red lamp lights while the module is in. |
+| 15 | **ECHO** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. The old echoes are gone when it goes in again. |
+
+#### How to put one echo on a voice
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push ECHO until the IN lamp lights.
+3. Push the keys of TAP 2, 3 and 4 out.
+4. Turn TIME of TAP 1 to 300 ms.
+5. Turn FEEDBACK to 0.
+6. Turn MIX until the echo is loud enough.
+
+**Result:** Each word comes back once, 300 ms later.
+
+#### How to put the echoes in time with music
+
+1. Turn BPM to the tempo of the music, or push ♩.
+2. Push SYNC in.
+3. Turn TIME of each tap near the note that you want.
+4. Look at the time screen for the times that play.
+
+**Result:** The echoes fall on the notes of the music.
+
+#### How to let an echo fade away
+
+1. Turn FEEDBACK up to 60 %.
+2. Turn DAMP down to 3 kHz.
+3. Stop the source and listen.
+
+**Result:** The echoes repeat, get darker and fade out.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| You hear only the source. | MIX is at DRY, or all taps are off. | Turn MIX toward WET, and push a tap key in. |
+| The echoes do not stop. | FEEDBACK is high. | Turn FEEDBACK down. Push ECHO out and in to clear them at once. |
+| PAN does nothing. | The flow does not have two channels. | Use a stereo flow. |
+| TIME moves, but the echo jumps in steps. | SYNC is in. | Push SYNC out. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
