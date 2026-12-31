@@ -30,12 +30,40 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mNe-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNe-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNe-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m465e/bpm",
+          "group": "parameter",
           "kind": "number",
           "min": 40.0,
           "max": 240.0,
@@ -44,6 +72,7 @@
         },
         {
           "path": "racks/m465e/damp_hz",
+          "group": "parameter",
           "kind": "number",
           "min": 500.0,
           "max": 20000.0,
@@ -52,6 +81,7 @@
         },
         {
           "path": "racks/m465e/feedback_pct",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 95.0,
@@ -60,10 +90,12 @@
         },
         {
           "path": "racks/m465e/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m465e/mix_pct",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -72,10 +104,12 @@
         },
         {
           "path": "racks/m465e/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m465e/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -84,6 +118,7 @@
         },
         {
           "path": "racks/m465e/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -92,6 +127,7 @@
         },
         {
           "path": "racks/m465e/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -100,6 +136,7 @@
         },
         {
           "path": "racks/m465e/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -108,10 +145,12 @@
         },
         {
           "path": "racks/m465e/sync",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m465e/tap1_db",
+          "group": "parameter",
           "kind": "number",
           "min": -60.0,
           "max": 0.0,
@@ -120,6 +159,7 @@
         },
         {
           "path": "racks/m465e/tap1_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 1.0,
           "max": 2000.0,
@@ -128,10 +168,12 @@
         },
         {
           "path": "racks/m465e/tap1_on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m465e/tap1_pan",
+          "group": "parameter",
           "kind": "number",
           "min": -1.0,
           "max": 1.0,
@@ -140,6 +182,7 @@
         },
         {
           "path": "racks/m465e/tap2_db",
+          "group": "parameter",
           "kind": "number",
           "min": -60.0,
           "max": 0.0,
@@ -148,6 +191,7 @@
         },
         {
           "path": "racks/m465e/tap2_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 1.0,
           "max": 2000.0,
@@ -156,10 +200,12 @@
         },
         {
           "path": "racks/m465e/tap2_on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m465e/tap2_pan",
+          "group": "parameter",
           "kind": "number",
           "min": -1.0,
           "max": 1.0,
@@ -168,6 +214,7 @@
         },
         {
           "path": "racks/m465e/tap3_db",
+          "group": "parameter",
           "kind": "number",
           "min": -60.0,
           "max": 0.0,
@@ -176,6 +223,7 @@
         },
         {
           "path": "racks/m465e/tap3_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 1.0,
           "max": 2000.0,
@@ -184,10 +232,12 @@
         },
         {
           "path": "racks/m465e/tap3_on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m465e/tap3_pan",
+          "group": "parameter",
           "kind": "number",
           "min": -1.0,
           "max": 1.0,
@@ -196,6 +246,7 @@
         },
         {
           "path": "racks/m465e/tap4_db",
+          "group": "parameter",
           "kind": "number",
           "min": -60.0,
           "max": 0.0,
@@ -204,6 +255,7 @@
         },
         {
           "path": "racks/m465e/tap4_ms",
+          "group": "parameter",
           "kind": "number",
           "min": 1.0,
           "max": 2000.0,
@@ -212,10 +264,12 @@
         },
         {
           "path": "racks/m465e/tap4_on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m465e/tap4_pan",
+          "group": "parameter",
           "kind": "number",
           "min": -1.0,
           "max": 1.0,
