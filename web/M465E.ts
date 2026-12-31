@@ -32,14 +32,14 @@ const PANEL_WIDTH = 2 * 55.49, CENTRE = PANEL_WIDTH / 2, TAP_COLUMNS = [14, 41, 
 const tap = (tapNumber: number): PanelItem[] => {
   const column = TAP_COLUMNS[tapNumber - 1];
   return [
-    { kind: 'text', at: [column, 171], s: `TAP ${tapNumber}`, size: 2.4 },
-    { kind: 'knob', key: `tap${tapNumber}_ms`, cap: 'orange', label: `TAP ${tapNumber} TIME`, at: [column, 155], d: 12, min: 1, max: 2000, log: true, step: 1, unit: 'ms', ticks: 5, scale: [[1, '1'], [50, '50'], [2000, '2k']] },
-    { kind: 'knob', key: `tap${tapNumber}_db`, cap: 'white', label: `TAP ${tapNumber} LEVEL`, at: [column, 132], d: 10, min: -60, max: 0, step: 0.5, unit: 'dB', ticks: 5, scale: [[-60, '-60'], [0, '0']] },
-    { kind: 'knob', key: `tap${tapNumber}_pan`, label: `TAP ${tapNumber} PAN`, at: [column, 112], d: 9, min: -1, max: 1, step: 0.05, unit: '', ticks: 3, scale: [[-1, 'L'], [1, 'R']] },
-    { kind: 'text', at: [column, 142.2], s: 'TIME', size: 1.8 },
-    { kind: 'text', at: [column, 120.4], s: 'LEVEL', size: 1.8 },
-    { kind: 'text', at: [column, 101], s: 'PAN', size: 1.8 },
-    { kind: 'push', key: `tap${tapNumber}_on`, label: `TAP ${tapNumber} (lit: on)`, at: [column, 93], d: 7, colour: 'white' },
+    { kind: 'text', at: [column, 171], text: `TAP ${tapNumber}`, size: 2.4 },
+    { kind: 'knob', key: `tap${tapNumber}_ms`, cap: 'orange', label: `TAP ${tapNumber} TIME`, at: [column, 155], diameter: 12, minimum: 1, maximum: 2000, log: true, step: 1, unit: 'ms', ticks: 5, scale: [[1, '1'], [50, '50'], [2000, '2k']] },
+    { kind: 'knob', key: `tap${tapNumber}_db`, cap: 'white', label: `TAP ${tapNumber} LEVEL`, at: [column, 132], diameter: 10, minimum: -60, maximum: 0, step: 0.5, unit: 'dB', ticks: 5, scale: [[-60, '-60'], [0, '0']] },
+    { kind: 'knob', key: `tap${tapNumber}_pan`, label: `TAP ${tapNumber} PAN`, at: [column, 112], diameter: 9, minimum: -1, maximum: 1, step: 0.05, unit: '', ticks: 3, scale: [[-1, 'L'], [1, 'R']] },
+    { kind: 'text', at: [column, 142.2], text: 'TIME', size: 1.8 },
+    { kind: 'text', at: [column, 120.4], text: 'LEVEL', size: 1.8 },
+    { kind: 'text', at: [column, 101], text: 'PAN', size: 1.8 },
+    { kind: 'push', key: `tap${tapNumber}_on`, label: `TAP ${tapNumber} (lit: on)`, at: [column, 93], diameter: 7, colour: 'white' },
   ];
 };
 
@@ -50,27 +50,27 @@ const tap = (tapNumber: number): PanelItem[] => {
  */
 /** The M465E panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
-  w: PANEL_WIDTH, top: 196, bottom: 20,
+  width: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'html', key: 'times', at: [CENTRE, 182], w: 104 },
+    { kind: 'html', key: 'times', at: [CENTRE, 182], width: 104 },
     ...tap(1), ...tap(2), ...tap(3), ...tap(4),
-    { kind: 'knob', key: 'feedback_pct', cap: 'red', label: 'FEEDBACK', at: [16, 70], d: 14, min: 0, max: 95, step: 1, unit: '%', ticks: 5, scale: [[0, '0'], [50, '50'], [95, '95']] },
-    { kind: 'text', at: [16, 56], s: 'FEEDBACK', size: 2 },
-    { kind: 'knob', key: 'damp_hz', cap: 'amber', label: 'DAMP', at: [41, 70], d: 12, min: 500, max: 20000, log: true, step: 10, unit: 'Hz', ticks: 5, scale: [[500, '.5k'], [3000, '3k'], [20000, 'OFF']] },
-    { kind: 'text', at: [41, 56], s: 'DAMP', size: 2 },
-    { kind: 'knob', key: 'mix_pct', cap: 'white', label: 'MIX', at: [64, 70], d: 12, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
-    { kind: 'text', at: [64, 56], s: 'MIX', size: 2 },
-    { kind: 'html', key: 'bpm', at: [94, 82], w: 26 },
-    { kind: 'knob', key: 'bpm', cap: 'orange', label: 'BPM', at: [87, 66], d: 9, min: 40, max: 240, step: 1, unit: 'BPM', ticks: 3, scale: [[40, '40'], [240, '240']] },
-    { kind: 'html', key: 'take', at: [101, 66], w: 12 },
-    { kind: 'push', key: 'sync', label: 'SYNC (lit: the taps on sixteenths at BPM)', at: [94, 50], d: 7, colour: 'white' },
-    { kind: 'text', at: [94, 44], s: 'SYNC', size: 2 },
+    { kind: 'knob', key: 'feedback_pct', cap: 'red', label: 'FEEDBACK', at: [16, 70], diameter: 14, minimum: 0, maximum: 95, step: 1, unit: '%', ticks: 5, scale: [[0, '0'], [50, '50'], [95, '95']] },
+    { kind: 'text', at: [16, 56], text: 'FEEDBACK', size: 2 },
+    { kind: 'knob', key: 'damp_hz', cap: 'amber', label: 'DAMP', at: [41, 70], diameter: 12, minimum: 500, maximum: 20000, log: true, step: 10, unit: 'Hz', ticks: 5, scale: [[500, '.5k'], [3000, '3k'], [20000, 'OFF']] },
+    { kind: 'text', at: [41, 56], text: 'DAMP', size: 2 },
+    { kind: 'knob', key: 'mix_pct', cap: 'white', label: 'MIX', at: [64, 70], diameter: 12, minimum: 0, maximum: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
+    { kind: 'text', at: [64, 56], text: 'MIX', size: 2 },
+    { kind: 'html', key: 'bpm', at: [94, 82], width: 26 },
+    { kind: 'knob', key: 'bpm', cap: 'orange', label: 'BPM', at: [87, 66], diameter: 9, minimum: 40, maximum: 240, step: 1, unit: 'BPM', ticks: 3, scale: [[40, '40'], [240, '240']] },
+    { kind: 'html', key: 'take', at: [101, 66], width: 12 },
+    { kind: 'push', key: 'sync', label: 'SYNC (lit: the taps on sixteenths at BPM)', at: [94, 50], diameter: 7, colour: 'white' },
+    { kind: 'text', at: [94, 44], text: 'SYNC', size: 2 },
     // A piece of masking tape, as every module of the REVERB rack (user, 2026-12-10: "masking tape on each of these").
-    { kind: 'html', key: 'tape', at: [40, 36], w: 60 },
+    { kind: 'html', key: 'tape', at: [40, 36], width: 60 },
     // key, a line, the lamp in a row as on the equaliser (user, 2026-12-14: the key, a line, the light, as on the equaliser)
     { kind: 'led', label: 'IN', at: [104, 28], colour: 'red', meter: 'lamp' },
     { kind: 'wire', from: [88, 28], to: [104, 28] },
-    { kind: 'push', key: 'insert', label: 'IN (lit: echoing)', at: [88, 28], d: 9, colour: 'red' },
+    { kind: 'push', key: 'insert', label: 'IN (lit: echoing)', at: [88, 28], diameter: 9, colour: 'red' },
     // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the equaliser and insert keys of the M466)
     keyName('ECHO', [88, 28]),
   ],
